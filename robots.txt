@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /env.js
 
-Sitemap: https://ai-0o0.vercel.app/sitemap.xml
+Sitemap: https://ai0o0.app/sitemap.xml
