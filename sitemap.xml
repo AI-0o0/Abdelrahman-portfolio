@@ -19,8 +19,14 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ai0o0.app/working-with-coding-agents.html</loc>
+    <loc>https://ai0o0.app/blog/working-with-coding-agents/</loc>
     <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ai0o0.app/blog/looped-transformer/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

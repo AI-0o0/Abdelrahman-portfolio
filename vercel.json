@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/working-with-coding-agents.html",
+      "destination": "/blog/working-with-coding-agents/",
+      "permanent": true
+    }
+  ]
+}

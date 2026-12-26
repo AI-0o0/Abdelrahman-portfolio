@@ -5,6 +5,17 @@
 
 const DEFAULT_BLOGS = [
   {
+    id: 2,
+    title: "Looped Transformer: Depth You Don't Have to Buy",
+    date: "2026-12-26",
+    category: "AI Agents",
+    tags: ["Transformers", "LLMs", "Architecture", "Looped Transformer"],
+    readingTime: "4 min read",
+    summary:
+      "A model that stores 8 layers and runs 132 deep: how looping turns depth from parameters into compute time, from the 2018 Universal Transformer to Huginn and Ouro in 2025.",
+    link: "blog/looped-transformer/",
+  },
+  {
     id: 1,
     title: "Mastering AI Coding Agents: Essential Habits, AGENTS.md, and Custom Skills",
     date: "2026-08-16",
@@ -13,7 +24,7 @@ const DEFAULT_BLOGS = [
     readingTime: "5 min read",
     summary:
       "A practical playbook for steering LLM coding agents: task scoping, Plan Mode, context hygiene, AGENTS.md conventions, and modular skill systems.",
-    link: "../working-with-coding-agents.html",
+    link: "blog/working-with-coding-agents/",
   },
 ];
 
