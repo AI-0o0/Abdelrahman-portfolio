@@ -88,6 +88,13 @@
   a{color:var(--accent)}
   .sources{font-size:15px;color:var(--secondary)}
   footer{color:var(--muted);text-align:center;padding-top:26px;font-size:15px}
+  .adaptive-rows{display:grid;gap:14px;margin:18px 0}
+  .adaptive-row{color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:16px 20px;flex-wrap:wrap}
+  .adaptive-label{font-weight:900;font-size:19px}
+  .adaptive-squares{display:flex;gap:6px;direction:ltr}
+  .adaptive-squares i{width:26px;height:26px;border-radius:7px;background:var(--accent-light);border:1px solid var(--border);display:block}
+  .adaptive-squares i.on{background:var(--accent);border-color:var(--accent)}
+  .adaptive-loops{font-family:Inter,sans-serif;font-weight:900;font-size:19px;direction:ltr;white-space:nowrap}
   @media(max-width:640px){.grid2{grid-template-columns:1fr}.card{padding:22px 18px}}
 </style>
 </head>
@@ -215,11 +222,11 @@
     <span class="badge en">ADAPTIVE</span>
     <h2>Not every <span class="en">token</span> needs the same depth</h2>
     <p>The <span class="en">adaptive</span> version lets each <span class="en">token</span> loop a different number of times depending on its difficulty: easy ones pass quickly, hard ones take extra loops until they “settle”.</p>
-    <ul>
-      <li>easy token — <span class="en">×1 loop</span></li>
-      <li>medium token — <span class="en">×3 loops</span></li>
-      <li>hard token — <span class="en">×6 loops</span></li>
-    </ul>
+    <div class="adaptive-rows">
+      <div class="adaptive-row"><span class="adaptive-label">Easy <span class="en">token</span></span><span class="adaptive-squares" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="adaptive-loops">×1 loop</span></div>
+      <div class="adaptive-row"><span class="adaptive-label">Medium <span class="en">token</span></span><span class="adaptive-squares" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="adaptive-loops">×3 loops</span></div>
+      <div class="adaptive-row"><span class="adaptive-label">Hard <span class="en">token</span></span><span class="adaptive-squares" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="adaptive-loops">×6 loops</span></div>
+    </div>
     <p class="meta">An illustrative example — the point is that <span class="en">compute</span> goes to whoever actually needs it.</p>
   </section>
   <section class="card">
@@ -326,11 +333,11 @@
     <span class="badge en">ADAPTIVE</span>
     <h2>مش كل <span class="en">token</span> محتاج نفس العمق</h2>
     <p>النسخة الـ<span class="en">adaptive</span> بتخلي كل <span class="en">token</span> يلف عدد مرات مختلف حسب صعوبته: السهل يعدّي بسرعة، والصعب ياخد لفات زيادة لحد ما «يستقر».</p>
-    <ul>
-      <li>token سهل — <span class="en">×1 loop</span></li>
-      <li>token متوسط — <span class="en">×3 loops</span></li>
-      <li>token صعب — <span class="en">×6 loops</span></li>
-    </ul>
+    <div class="adaptive-rows">
+      <div class="adaptive-row"><span class="adaptive-label"><span class="en">token</span> سهل</span><span class="adaptive-squares" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="adaptive-loops">×1 loop</span></div>
+      <div class="adaptive-row"><span class="adaptive-label"><span class="en">token</span> متوسط</span><span class="adaptive-squares" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="adaptive-loops">×3 loops</span></div>
+      <div class="adaptive-row"><span class="adaptive-label"><span class="en">token</span> صعب</span><span class="adaptive-squares" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="adaptive-loops">×6 loops</span></div>
+    </div>
     <p class="meta">مثال توضيحي — الفكرة إن الـ<span class="en">compute</span> بيروح للي محتاجه فعلًا.</p>
   </section>
   <section class="card">
