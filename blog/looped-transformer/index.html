@@ -95,6 +95,20 @@
   .adaptive-squares i{width:26px;height:26px;border-radius:7px;background:var(--accent-light);border:1px solid var(--border);display:block}
   .adaptive-squares i.on{background:var(--accent);border-color:var(--accent)}
   .adaptive-loops{font-family:Inter,sans-serif;font-weight:900;font-size:19px;direction:ltr;white-space:nowrap}
+
+  .num-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 14px}
+  .num-card{background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:20px 22px}
+  .num-card b{display:block;font-family:Inter,sans-serif;font-weight:900;font-size:52px;line-height:1.1;color:var(--text)}
+  .num-card span{color:var(--secondary);font-size:16px;font-weight:700}
+  .num-card.dark{background:var(--text);border-color:var(--text)}
+  .num-card.dark b{color:var(--bg)}
+  .num-card.dark span{color:var(--bg);opacity:.75}
+  .num-card.wide{grid-column:1/-1}
+  .depth-bars{display:flex;gap:3px;direction:ltr;margin:16px 0 6px;align-items:flex-end}
+  .depth-bars i{flex:1;height:34px;border-radius:3px;background:var(--accent-light);display:block;transition:background .15s}
+  .depth-bars i.stored{background:var(--text)}
+  .depth-bars i.on{background:var(--accent)}
+  @media(max-width:640px){.num-card b{font-size:42px}.depth-bars{gap:2px}}
   @media(max-width:640px){.grid2{grid-template-columns:1fr}.card{padding:22px 18px}}
 </style>
 </head>
@@ -192,13 +206,18 @@
   <section class="card">
     <span class="badge en">3 × 4 = 12</span>
     <h2>A numeric example — try it yourself</h2>
-    <p>3 loops over a 4-layer block = 12 layers of depth with only 4 sets of weights. Move the slider and watch the depth grow while the stored weights stay fixed:</p>
+    <p class="meta" style="font-size:18px"><b>3 loops over a 4-layer block = <span class="hl">12</span> layers of depth</b></p>
+    <p>With only <b>4</b> sets of weights. Move the slider and watch the depth grow while the stored weights stay fixed:</p>
+    <div class="num-grid">
+      <div class="num-card"><b id="loops-num-en">3</b><span>Number of loops</span></div>
+      <div class="num-card dark"><b id="depth-en">12</b><span>Effective depth</span></div>
+      <div class="num-card wide"><b>4</b><span>Stored weight sets — fixed</span></div>
+    </div>
+    <div class="depth-bars" id="bars-en" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="slider-row">
       <label for="loops-en">Loops</label>
-      <input type="range" id="loops-en" min="1" max="16" value="3" />
-      <span class="big-num" id="depth-en">12</span>
+      <input type="range" id="loops-en" min="1" max="16" value="3" aria-label="Number of loops" />
     </div>
-    <p class="meta">Effective depth — and the stored weight sets stay fixed: <b>4</b></p>
   </section>
   <section class="card">
     <span class="badge">Comparison</span>
@@ -303,13 +322,18 @@
   <section class="card">
     <span class="badge en">3 × 4 = 12</span>
     <h2>مثال عددي — جرّب بنفسك</h2>
-    <p>3 لفات على بلوك 4 طبقات = عمق 12 طبقة بـ4 مجموعات أوزان بس. حرّك السلايدر وشوف العمق بيكبر والأوزان المخزّنة ثابتة:</p>
+    <p class="meta" style="font-size:18px"><b>3 لفات على بلوك 4 طبقات = عمق <span class="hl">12</span> طبقة</b></p>
+    <p>بـ<b>4</b> مجموعات أوزان بس. حرّك السلايدر وشوف العمق بيكبر والأوزان المخزّنة ثابتة:</p>
+    <div class="num-grid">
+      <div class="num-card"><b id="loops-num-ar">3</b><span>عدد اللفات <span class="en">(loops)</span></span></div>
+      <div class="num-card dark"><b id="depth-ar">12</b><span>العمق الحسابي <span class="en">(effective depth)</span></span></div>
+      <div class="num-card wide"><b>4</b><span>مجموعات أوزان مخزّنة — ثابتة</span></div>
+    </div>
+    <div class="depth-bars" id="bars-ar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="slider-row">
       <label for="loops-ar">عدد اللفات <span class="en">(loops)</span></label>
-      <input type="range" id="loops-ar" min="1" max="16" value="3" />
-      <span class="big-num" id="depth-ar">12</span>
+      <input type="range" id="loops-ar" min="1" max="16" value="3" aria-label="عدد اللفات" />
     </div>
-    <p class="meta">العمق الحسابي <span class="en">(effective depth)</span> — ومجموعات الأوزان المخزّنة ثابتة: <b>4</b></p>
   </section>
   <section class="card">
     <span class="badge">مقارنة</span>
@@ -395,9 +419,22 @@
     localStorage.setItem('portfolio_blog_lang',lang);
   }
   setLanguage(localStorage.getItem('portfolio_blog_lang')||'en');
-  [['loops-en','depth-en'],['loops-ar','depth-ar']].forEach(([a,b])=>{
-    const l=document.getElementById(a),d=document.getElementById(b);
-    if(l&&d)l.addEventListener('input',()=>{d.textContent=l.value*4;});
+  function paintDepth(lang,loops){
+    const depth=loops*4;
+    const d=document.getElementById('depth-'+lang),n=document.getElementById('loops-num-'+lang),bars=document.getElementById('bars-'+lang);
+    if(d)d.textContent=depth;
+    if(n)n.textContent=loops;
+    if(bars)[...bars.children].forEach((bar,i)=>{bar.className=i<4?'stored':(i<depth?'on':'');});
+  }
+  ['en','ar'].forEach(lang=>{
+    const slider=document.getElementById('loops-'+lang);
+    if(!slider)return;
+    paintDepth(lang,+slider.value);
+    slider.addEventListener('input',()=>{
+      const other=document.getElementById('loops-'+(lang==='en'?'ar':'en'));
+      if(other)other.value=slider.value;
+      paintDepth('en',+slider.value);paintDepth('ar',+slider.value);
+    });
   });
 </script>
 </body>

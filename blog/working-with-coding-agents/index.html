@@ -55,10 +55,27 @@
     />
     <link rel="stylesheet" href="../../style.css" />
     <style>
-      /* Fonts matched to the Looped Transformer post: Kufam headings, IBM Plex Sans Arabic body, Inter for English terms */
-      .blog-article{font-family:"IBM Plex Sans Arabic",sans-serif}
-      .blog-article h1,.blog-article h2,.blog-article h3{font-family:Kufam,sans-serif}
-      .blog-article .en{font-family:Inter,sans-serif}
+      /* Exact font match with the Looped Transformer post (overrides style.css Tajawal/Cairo/Space Grotesk rules) */
+      body,.blog-article,[data-lang="ar"] .blog-article,[data-lang="ar"] .blog-article-body,[data-lang="ar"] .blog-article-head p,[data-lang="ar"] .blog-callout{font-family:"IBM Plex Sans Arabic",sans-serif!important}
+      .blog-article h1,.blog-article h2,.blog-article h3,[data-lang="ar"] .blog-article-head h1,[data-lang="ar"] .blog-article-body h2,[data-lang="ar"] .blog-article-body h3{font-family:Kufam,sans-serif!important;font-weight:900!important;line-height:1.25}
+      .blog-article .en,.blog-article-meta,[data-lang="ar"] .blog-article-meta,.blog-tags .tag,[data-lang="ar"] .blog-tags .tag{font-family:Inter,sans-serif!important}
+      .blog-article-body pre,.blog-article-body code{font-family:"JetBrains Mono",monospace!important}
+      /* Spice: same clean card language as the Looped Transformer post */
+      .blog-article{max-width:860px}
+      .blog-article-head{background:var(--bg-card,#fff);border:1px solid var(--border);border-radius:20px;padding:30px 30px 24px;margin-bottom:22px}
+      .blog-article-head h1{font-size:clamp(32px,6vw,50px)}
+      .blog-article-head .badge{background:var(--accent);color:#fff;border-radius:999px;padding:4px 14px;font-weight:900}
+      .blog-tags .tag{background:var(--accent-light,rgba(37,99,235,.08));border:1px solid var(--border);border-radius:999px;padding:3px 12px}
+      .ww-card{background:var(--bg-card,#fff);border:1px solid var(--border);border-radius:20px;padding:28px;margin:22px 0;position:relative}
+      .ww-card>h2{margin-top:0!important;font-size:clamp(24px,4.5vw,34px)}
+      .ww-num{position:absolute;top:-16px;inset-inline-start:22px;background:var(--accent);color:#fff;font-family:Inter,sans-serif;font-weight:900;font-size:13px;border-radius:999px;padding:4px 14px}
+      .blog-article-body h3{font-size:1.3rem;margin-top:22px}
+      .blog-article-body ul li,.blog-article-body ol li{background:var(--bg-subtle,rgba(37,99,235,.04));border:1px solid var(--border);border-radius:14px;padding:12px 16px;list-style:none}
+      .blog-article-body ul,.blog-article-body ol{padding:0!important}
+      .blog-article-body pre{border-radius:16px!important;padding:20px!important}
+      .blog-callout{border-radius:16px!important;border:1px solid var(--border);border-inline-start:5px solid var(--accent)!important;padding:18px 20px!important}
+      @media(max-width:640px){.ww-card,.blog-article-head{padding:22px 18px}}
+
     </style>
     <script type="application/ld+json">
       {
@@ -549,5 +566,18 @@ Step 3: Update unit tests in `test/auth.test.ts` and verify with `npm test`.</co
       const savedLang = localStorage.getItem("portfolio_blog_lang") || "en";
       setLanguage(savedLang);
     </script>
-  </body>
+  
+    <script>
+      /* Wrap each h2 section in a card like the Looped Transformer post (content unchanged) */
+      document.querySelectorAll('.blog-article-body').forEach(body=>{
+        let card=null,n=0;
+        [...body.children].forEach(el=>{
+          if(el.tagName==='H2'){n++;card=document.createElement('section');card.className='ww-card';
+            const b=document.createElement('span');b.className='ww-num';b.textContent=String(n).padStart(2,'0');
+            body.insertBefore(card,el);card.appendChild(b);card.appendChild(el);}
+          else if(card){card.appendChild(el);}
+        });
+      });
+    </script>
+</body>
 </html>
